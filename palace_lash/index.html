@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PALACE LASH & MORE · Estética de Alta Gama</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #fafafa;
+            color: #1a1a1a;
+            font-family: 'Inter', sans-serif;
+            font-weight: 300;
+            overflow-x: hidden;
+        }
+        ::selection {
+            background: #b5935a;
+            color: #ffffff;
+        }
+
+        .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* ========================================================== */
+        /* NAVBAR                                                    */
+        /* ========================================================== */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(181, 147, 90, 0.1);
+            padding: 0 1.5rem;
+        }
+        .nav-link {
+            position: relative;
+            color: #1a1a1a;
+            transition: color 0.3s ease;
+            font-size: 0.75rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+        .nav-link:hover {
+            color: #b5935a;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: #b5935a;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .btn-gold {
+            background: #b5935a;
+            color: #ffffff;
+            font-weight: 500;
+            font-size: 0.6rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            padding: 0.6rem 1.8rem;
+            border-radius: 2rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-gold:hover {
+            background: #9a7b48;
+            transform: translateY(-1px);
+            box-shadow: 0 8px 30px rgba(181, 147, 90, 0.15);
+        }
+
+        .btn-outline-gold {
+            background: transparent;
+            color: #1a1a1a;
+            border: 1px solid rgba(181, 147, 90, 0.3);
+            font-weight: 400;
+            font-size: 0.6rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            padding: 0.6rem 1.8rem;
+            border-radius: 2rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .btn-outline-gold:hover {
+            border-color: #b5935a;
+            color: #b5935a;
+            background: rgba(181, 147, 90, 0.03);
+        }
+
+        .logo-img {
+    height: 80px !important; /* Tamaño responsivo para celulares */
+    width: auto !important;
+    object-fit: contain;
+}
+
+/* Tamaño grande exclusivo para pantallas de computadora */
+@media (min-width: 768px) {
+    .logo-img {
+        height: 150px !important; /* Ajusta este número al tamaño que te gustó para PC */
+    }
+}
+
+        /* ========================================================== */
+        /* MAIN CONTENT HIDDEN                                        */
+        /* ========================================================== */
+        .main-content.hidden {
+            display: none;
+        }
+
+        /* ========================================================== */
+        /* HERO                                                      */
+        /* ========================================================== */
+        .hero {
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            padding: 6rem 0 4rem;
+            background: #fafafa;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(181, 147, 90, 0.03) 0%, transparent 60%);
+            pointer-events: none;
+        }
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-weight: 400;
+            font-size: clamp(2.8rem, 10vw, 5.5rem);
+            line-height: 1.05;
+            letter-spacing: -0.02em;
+            color: #1a1a1a;
+        }
+        .hero-title .gold {
+            color: #b5935a;
+        }
+        .hero-sub {
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: #1a1a1a;
+            font-weight: 500;
+        }
+
+        /* ========================================================== */
+        /* TARJETAS DE SERVICIOS - INTERACTIVAS                      */
+        /* ========================================================== */
+        .service-card {
+            background: #ffffff;
+            border: 1px solid rgba(181, 147, 90, 0.1);
+            border-radius: 0.75rem;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            transition: all 0.4s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+        }
+        .service-card:hover {
+            border-color: #b5935a;
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.03);
+        }
+        .service-card .icon {
+            font-size: 2rem;
+            color: #b5935a;
+            margin-bottom: 1rem;
+        }
+        .service-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 500;
+            font-size: 1.1rem;
+            color: #1a1a1a;
+            margin-bottom: 0.4rem;
+        }
+        .service-card p {
+            font-size: 0.8rem;
+            color: #6b5f52;
+            font-weight: 300;
+            line-height: 1.6;
+            flex: 1;
+        }
+        .service-card .btn-detail {
+            margin-top: auto;
+            align-self: center;
+            color: #b5935a;
+            font-size: 0.6rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .service-card .btn-detail:hover {
+            color: #9a7b48;
+        }
+        .service-card .btn-detail .arrow {
+            transition: transform 0.3s ease;
+        }
+        .service-card .btn-detail:hover .arrow {
+            transform: translateX(4px);
+        }
+
+        /* ========================================================== */
+        /* VISTAS DE SERVICIOS                                        */
+        /* ========================================================== */
+        .service-view {
+            display: none;
+            min-height: 100vh;
+            padding: 8rem 2rem 4rem;
+            background: #fafafa;
+        }
+        .service-view.active {
+            display: block;
+        }
+        .service-view .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #1a1a1a;
+            font-size: 0.8rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            transition: all 0.3s ease;
+            margin-bottom: 2rem;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+        }
+        .service-view .back-btn:hover {
+            color: #b5935a;
+            transform: translateX(-6px);
+        }
+        .service-view .service-icon-large {
+            font-size: 3rem;
+            color: #b5935a;
+            margin-bottom: 1rem;
+        }
+        .service-view h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 400;
+            color: #1a1a1a;
+            margin-bottom: 0.5rem;
+        }
+        .service-view .subtitle {
+            color: #6b5f52;
+            font-size: 1rem;
+            font-weight: 300;
+            max-width: 600px;
+            margin-bottom: 2rem;
+        }
+
+        /* Pestañas */
+        .tab-container {
+            display: flex;
+            gap: 0.25rem;
+            border-bottom: 1px solid rgba(181, 147, 90, 0.1);
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        .tab-btn {
+            padding: 0.6rem 1.2rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #4a4a4a;
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .tab-btn:hover {
+            color: #1a1a1a;
+        }
+        .tab-btn.active {
+            color: #b5935a;
+            border-bottom-color: #b5935a;
+        }
+        .tab-panel {
+            display: none;
+            animation: fadeIn 0.5s ease forwards;
+        }
+        .tab-panel.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Detalles en vistas */
+        .detail-card {
+            background: #ffffff;
+            border: 1px solid rgba(181, 147, 90, 0.08);
+            border-radius: 0.5rem;
+            padding: 1.2rem 1.5rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+        .detail-card:hover {
+            border-color: rgba(181, 147, 90, 0.2);
+            transform: translateX(6px);
+        }
+        .detail-card .icon {
+            color: #b5935a;
+            font-size: 1.2rem;
+            min-width: 1.8rem;
+            margin-top: 0.1rem;
+        }
+        .detail-card h4 {
+            color: #1a1a1a;
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 0.2rem;
+        }
+        .detail-card p {
+            color: #6b5f52;
+            font-size: 0.9rem;
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        /* ========================================================== */
+        /* FORMULARIO                                                */
+        /* ========================================================== */
+        .form-control {
+            width: 100%;
+            background: #ffffff;
+            border: 1px solid rgba(181, 147, 90, 0.12);
+            border-radius: 0.5rem;
+            padding: 0.75rem 1rem;
+            color: #1a1a1a;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+            font-weight: 300;
+        }
+        .form-control:focus {
+            border-color: #b5935a;
+            outline: none;
+            box-shadow: 0 0 20px rgba(181, 147, 90, 0.03);
+        }
+        .form-control::placeholder {
+            color: #6b5f52;
+        }
+        .form-label {
+            display: block;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #1a1a1a;
+            font-weight: 500;
+            margin-bottom: 0.4rem;
+        }
+        .form-control option {
+            background: #ffffff;
+            color: #1a1a1a;
+        }
+
+        /* ========================================================== */
+        /* SCROLLBAR                                                  */
+        /* ========================================================== */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fafafa;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #b5935a;
+            border-radius: 10px;
+        }
+
+        /* ========================================================== */
+        /* BOTÓN FLOTANTE                                             */
+        /* ========================================================== */
+        .float-btn {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 999;
+            background: #b5935a;
+            color: #ffffff;
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 30px rgba(181, 147, 90, 0.15);
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .float-btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 8px 40px rgba(181, 147, 90, 0.2);
+        }
+        .float-btn .tooltip {
+            position: absolute;
+            right: 68px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            padding: 6px 14px;
+            border-radius: 10px;
+            font-size: 0.55rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(181, 147, 90, 0.1);
+            color: #1a1a1a;
+        }
+        .float-btn:hover .tooltip {
+            opacity: 1;
+            transform: translateX(-6px);
+        }
+
+        @media (max-width: 768px) {
+            .float-btn {
+                width: 44px;
+                height: 44px;
+                font-size: 1rem;
+                bottom: 1.25rem;
+                right: 1.25rem;
+            }
+            .float-btn .tooltip {
+                display: none;
+            }
+        }
+
+        .section-divider {
+            border: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(181, 147, 90, 0.08), transparent);
+            margin: 0;
+        }
+
+        .about-text {
+            font-weight: 300;
+            line-height: 1.8;
+            color: #6b5f52;
+            font-size: 0.95rem;
+        }
+
+        /* Logo en navbar */
+        .logo-img {
+            height: 60px;
+            width: auto;
+            object-fit: contain;
+        }
+        @media (max-width: 640px) {
+            .logo-img {
+                height: 48px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- BOTÓN FLOTANTE -->
+    <a href="#contacto" class="float-btn" aria-label="Contactar">
+        <i class="fas fa-calendar-check"></i>
+        <span class="tooltip">Agenda tu cita</span>
+    </a>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <div id="mainContent" class="main-content">
+
+        <!-- NAVBAR -->
+        <nav class="navbar fixed top-0 left-0 right-0 z-50 flex items-center justify-between h-16 lg:h-20">
+            <div class="flex items-center gap-3">
+                <!-- LOGO - USANDO logo.png -->
+                <img src="logo.png" alt="Palace Lash & More" class="logo-img" />
+                <span class="font-serif text-lg font-light tracking-tight text-[#1a1a1a] hidden sm:inline">PALACE <span style="color:#b5935a;">LASH</span> &amp; MORE</span>
+            </div>
+
+            <ul class="hidden md:flex items-center gap-8">
+                <li><a href="#inicio" class="nav-link">Inicio</a></li>
+                <li><a href="#servicios" class="nav-link">Servicios</a></li>
+                <li><a href="#nosotros" class="nav-link">Nosotros</a></li>
+                <li><a href="#contacto" class="nav-link">Contacto</a></li>
+            </ul>
+
+            <div class="flex items-center gap-4">
+                <a href="#contacto" class="hidden md:inline-block btn-gold">Agendar cita</a>
+                <button id="menuBtn" class="md:hidden flex flex-col gap-1.5 p-2" aria-label="Menú">
+                    <span class="block w-6 h-px bg-[#1a1a1a] transition-all" id="bar1"></span>
+                    <span class="block w-6 h-px bg-[#1a1a1a] transition-all" id="bar2"></span>
+                    <span class="block w-4 h-px bg-[#1a1a1a] transition-all" id="bar3"></span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- MENÚ MÓVIL -->
+        <div id="mobileMenu" class="md:hidden fixed top-16 left-0 right-0 bg-white/95 backdrop-blur-xl border-b border-gold/10 hidden z-40">
+            <ul class="flex flex-col items-center py-8 gap-6 text-[0.75rem] tracking-[0.2em] uppercase font-medium text-[#1a1a1a]">
+                <li><a href="#inicio" class="hover:text-gold transition-colors">Inicio</a></li>
+                <li><a href="#servicios" class="hover:text-gold transition-colors">Servicios</a></li>
+                <li><a href="#nosotros" class="hover:text-gold transition-colors">Nosotros</a></li>
+                <li><a href="#contacto" class="hover:text-gold transition-colors">Contacto</a></li>
+                <li class="pt-2"><a href="#contacto" class="btn-gold inline-block">Agendar cita</a></li>
+            </ul>
+        </div>
+
+        <!-- ========================================================== -->
+        <!-- HERO                                                      -->
+        <!-- ========================================================== -->
+        <section id="inicio" class="hero">
+            <div class="max-w-7xl mx-auto px-6 lg:px-10 w-full">
+                <div class="max-w-2xl">
+                    <p class="hero-sub mb-6">Belleza &amp; Sofisticación</p>
+                    <h1 class="hero-title mb-6">
+                        Realza tu <br /><span class="gold">mirada</span>
+                    </h1>
+                    <p class="text-[#6b5f52] font-light text-sm lg:text-base leading-relaxed max-w-md mb-10">
+                        Especialistas en extensiones de pestañas, diseño de pestañas 3D y 4K, cejas y tratamientos de belleza de alta gama. Un espacio donde la elegancia y el cuidado personal se unen.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#servicios" class="btn-gold inline-flex items-center justify-center gap-2">
+                            <i class="fas fa-arrow-right text-[0.5rem]"></i> Conoce nuestros servicios
+                        </a>
+                        <a href="#contacto" class="btn-outline-gold inline-flex items-center justify-center gap-2">
+                            <i class="fas fa-calendar-check"></i> Agenda tu cita
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <hr class="section-divider" />
+
+        <!-- ========================================================== -->
+        <!-- SERVICIOS - TARJETAS INTERACTIVAS                         -->
+        <!-- ========================================================== -->
+        <section id="servicios" class="py-20 lg:py-28 bg-[#fafafa]">
+            <div class="max-w-7xl mx-auto px-6 lg:px-10">
+                <div class="text-center mb-14">
+                    <p class="text-[0.7rem] tracking-[0.2em] uppercase text-[#1a1a1a] font-medium mb-3">Nuestra Excelencia</p>
+                    <h2 class="font-serif text-3xl lg:text-4xl font-light text-[#1a1a1a]">Servicios <span style="color:#b5935a;">Premium</span></h2>
+                    <p class="text-[#1a1a1a] font-normal text-sm max-w-md mx-auto mt-3">Selecciona un servicio para conocer más detalles.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                    <!-- 1. Extensiones de Pestañas -->
+                    <div class="service-card" data-service="extensiones">
+                        <div class="icon"><i class="fas fa-eye"></i></div>
+                        <h3>Extensiones de Pestañas</h3>
+                        <p>Técnica clásica, volumen y mega volumen para una mirada impactante.</p>
+                        <button class="btn-detail" data-service="extensiones">
+                            Ver Detalles <i class="fas fa-arrow-right arrow"></i>
+                        </button>
+                    </div>
+
+                    <!-- 2. Diseño de Pestañas en 3D y 4K -->
+                    <div class="service-card" data-service="diseno3d4k">
+                        <div class="icon"><i class="fas fa-magic"></i></div>
+                        <h3>Diseño de Pestañas en <span class="font-sans">3D y 4K</span></h3>
+                        <p>Técnica avanzada de diseño para una mirada voluminosa y definida con efectos 3D y 4K.</p>
+                        <button class="btn-detail" data-service="diseno3d4k">
+                            Ver Detalles <i class="fas fa-arrow-right arrow"></i>
+                        </button>
+                    </div>
+
+                    <!-- 3. Diseño de Cejas -->
+                    <div class="service-card" data-service="cejas">
+                        <div class="icon"><i class="fas fa-pen-fancy"></i></div>
+                        <h3>Diseño de Cejas</h3>
+                        <p>Microblading, laminado y depilación profesional para un look perfecto.</p>
+                        <button class="btn-detail" data-service="cejas">
+                            Ver Detalles <i class="fas fa-arrow-right arrow"></i>
+                        </button>
+                    </div>
+
+                    <!-- 4. Maquillaje Profesional -->
+                    <div class="service-card" data-service="maquillaje">
+                        <div class="icon"><i class="fas fa-paint-brush"></i></div>
+                        <h3>Maquillaje Profesional</h3>
+                        <p>Maquillaje social, de novia y para eventos especiales con productos de lujo.</p>
+                        <button class="btn-detail" data-service="maquillaje">
+                            Ver Detalles <i class="fas fa-arrow-right arrow"></i>
+                        </button>
+                    </div>
+
+                    <!-- 5. Tratamientos Faciales -->
+                    <div class="service-card" data-service="faciales">
+                        <div class="icon"><i class="fas fa-spa"></i></div>
+                        <h3>Tratamientos Faciales</h3>
+                        <p>Limpieza profunda, hidratación y revitalización con productos de alta gama.</p>
+                        <button class="btn-detail" data-service="faciales">
+                            Ver Detalles <i class="fas fa-arrow-right arrow"></i>
+                        </button>
+                    </div>
+
+                    <!-- 6. Paquetes Especiales -->
+                    <div class="service-card" data-service="paquetes">
+                        <div class="icon"><i class="fas fa-gem"></i></div>
+                        <h3>Paquetes Especiales</h3>
+                        <p>Combos exclusivos para ocasiones especiales. Incluye pestañas, cejas y maquillaje.</p>
+                        <button class="btn-detail" data-service="paquetes">
+                            Ver Detalles <i class="fas fa-arrow-right arrow"></i>
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <hr class="section-divider" />
+
+        <!-- ========================================================== -->
+        <!-- NOSOTROS                                                   -->
+        <!-- ========================================================== -->
+        <section id="nosotros" class="py-20 lg:py-28 bg-[#ffffff]">
+            <div class="max-w-7xl mx-auto px-6 lg:px-10">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                    <div>
+                        <p class="text-[0.7rem] tracking-[0.2em] uppercase text-[#1a1a1a] font-medium mb-4">Sobre nosotros</p>
+                        <h2 class="font-serif text-3xl lg:text-4xl font-light text-[#1a1a1a] mb-6">
+                            Elegancia que <span style="color:#b5935a;">trasciende</span>
+                        </h2>
+                        <p class="about-text font-normal mb-6">
+                            En Palace Lash &amp; More, cada detalle está cuidado para ofrecerte una experiencia única de belleza. Nuestro equipo está formado por especialistas apasionados por realzar la belleza natural de cada cliente.
+                        </p>
+                        <p class="about-text font-normal mb-8">
+                            Utilizamos productos de las mejores marcas internacionales y técnicas vanguardistas para garantizar resultados impecables. Tu confianza es nuestro mayor orgullo.
+                        </p>
+                        <div class="flex gap-8">
+                            <div>
+                                <span class="font-serif text-3xl font-light text-[#b5935a]">5+</span>
+                                <p class="text-[0.6rem] text-[#1a1a1a] uppercase tracking-widest mt-1 font-medium">Años de experiencia</p>
+                            </div>
+                            <div>
+                                <span class="font-serif text-3xl font-light text-[#b5935a]">100%</span>
+                                <p class="text-[0.6rem] text-[#1a1a1a] uppercase tracking-widest mt-1 font-medium">Satisfacción garantizada</p>
+                            </div>
+                            <div>
+                                <span class="font-serif text-3xl font-light text-[#b5935a]">★</span>
+                                <p class="text-[0.6rem] text-[#1a1a1a] uppercase tracking-widest mt-1 font-medium">Calidad premium</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="aspect-[4/3] rounded-2xl overflow-hidden border border-gold/10 bg-gradient-to-br from-gold/5 to-transparent flex items-center justify-center p-8">
+                        <div class="text-center">
+                            <div class="text-6xl text-[#b5935a]/30 mb-4"><i class="fas fa-spa"></i></div>
+                            <p class="text-[#1a1a1a] font-medium text-sm">Tu espacio de belleza exclusiva</p>
+                            <p class="text-[#4a4a4a] text-xs mt-2">Donde la sofisticación se encuentra con el cuidado personal</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <hr class="section-divider" />
+
+        <!-- ========================================================== -->
+        <!-- CONTACTO                                                   -->
+        <!-- ========================================================== -->
+        <section id="contacto" class="py-20 lg:py-28 bg-[#fafafa]">
+            <div class="max-w-7xl mx-auto px-6 lg:px-10">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-20">
+                    <div>
+                        <p class="text-[0.85rem] tracking-[0.2em] uppercase text-[#1a1a1a] font-bold mb-4">Contacto</p>
+                        <h2 class="font-serif text-3xl lg:text-4xl font-light text-[#1a1a1a] mb-6">
+                            Agenda tu <span style="color:#b5935a;">cita</span>
+                        </h2>
+                        <p class="text-[#6b5f52] font-light text-sm leading-relaxed mb-10">
+                            Déjanos tus datos y te confirmaremos tu cita a la brevedad. Tu experiencia de belleza comienza aquí.
+                        </p>
+                        <div class="space-y-6">
+                            <div>
+                                <h4 class="text-[0.7rem] tracking-[0.1em] uppercase text-[#1a1a1a] font-semibold mb-2">Teléfonos</h4>
+                                <ul class="space-y-2 text-sm font-light text-[#1a1a1a]">
+                                    <li><i class="fas fa-phone text-[#b5935a] w-5 text-xs"></i> +52 488 883 49 29</li>
+                                    <li><i class="fas fa-phone text-[#b5935a] w-5 text-xs"></i> +52 488 128 06 03</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="text-[0.7rem] tracking-[0.1em] uppercase text-[#1a1a1a] font-semibold mb-2">Correo</h4>
+                                <p class="text-sm font-light text-[#1a1a1a]"><i class="fas fa-envelope text-[#b5935a] w-5 text-xs"></i> info@palacelash.com</p>
+                            </div>
+                            <div>
+                                <h4 class="text-[0.7rem] tracking-[0.1em] uppercase text-[#1a1a1a] font-semibold mb-2">Horario</h4>
+                                <p class="text-sm font-light text-[#1a1a1a]"><i class="fas fa-clock text-[#b5935a] w-5 text-xs"></i> Lunes a Sábado · 9:00 AM – 8:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <form id="contactForm" class="border border-gold/10 rounded-2xl p-8 lg:p-10 bg-white/80 backdrop-blur-sm" novalidate>
+                            <h3 class="font-serif text-2xl font-light text-[#1a1a1a] mb-2">Solicita tu cita</h3>
+                            <p class="text-[#6b5f52] text-sm font-light mb-8">Completa el formulario y te contactaremos.</p>
+                            <div class="space-y-5">
+                                <div>
+                                    <label for="nombre" class="form-label">Nombre completo</label>
+                                    <input type="text" id="nombre" name="nombre" required class="form-control" placeholder="Tu nombre" />
+                                </div>
+                                <div>
+                                    <label for="email" class="form-label">Correo electrónico</label>
+                                    <input type="email" id="email" name="email" required class="form-control" placeholder="tu@correo.com" />
+                                </div>
+                                <div>
+                                    <label for="telefono" class="form-label">Teléfono</label>
+                                    <input type="tel" id="telefono" name="telefono" class="form-control" placeholder="+52 000 000 0000" />
+                                </div>
+                                <div>
+                                    <label for="servicio" class="form-label">Servicio de interés</label>
+                                    <select id="servicio" name="servicio" class="form-control" style="appearance: none; background-image: url('data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"8\" viewBox=\"0 0 12 8\"><path d=\"M1 1l5 5 5-5\" stroke=\"%236b5f52\" stroke-width=\"1\" fill=\"none\"/></svg>'); background-repeat: no-repeat; background-position: right 1rem center; padding-right: 2.5rem;">
+                                        <option value="" disabled selected>Selecciona un servicio</option>
+                                        <option value="extensiones">Extensiones de Pestañas</option>
+                                        <option value="diseno3d4k">Diseño de Pestañas en 3D y 4K</option>
+                                        <option value="cejas">Diseño de Cejas</option>
+                                        <option value="maquillaje">Maquillaje Profesional</option>
+                                        <option value="faciales">Tratamientos Faciales</option>
+                                        <option value="paquetes">Paquete Especial</option>
+                                        <option value="otro">Otro</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="mensaje" class="form-label">Mensaje adicional</label>
+                                    <textarea id="mensaje" name="mensaje" rows="3" class="form-control resize-none" placeholder="Cuéntanos qué servicio te interesa..."></textarea>
+                                </div>
+                                <button type="submit" class="w-full btn-gold py-3.5 flex items-center justify-center gap-2">
+                                    <i class="fas fa-calendar-check text-[0.5rem]"></i> Agendar cita
+                                </button>
+                            </div>
+                            <p id="formSuccess" class="hidden mt-4 text-sm text-center text-[#b5935a]">¡Gracias! Te contactaremos pronto.</p>
+                            <p id="formError" class="hidden mt-4 text-sm text-center text-red-400">Completa todos los campos obligatorios.</p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- FOOTER                                                    -->
+        <!-- ========================================================== -->
+        <footer class="py-8 bg-[#ffffff] border-t border-gold/10">
+            <div class="max-w-7xl mx-auto px-6 lg:px-10 flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <img src="logo.png" alt="Palace Lash & More" class="h-8 w-auto object-contain" />
+                    <span class="font-serif text-sm font-light tracking-tight text-[#1a1a1a]">PALACE <span style="color:#b5935a;">LASH</span> &amp; MORE</span>
+                </div>
+                <p class="text-[0.5rem] tracking-[0.15em] text-[#8a7a6a] font-light text-center">&copy; 2026 Palace Lash &amp; More. Todos los derechos reservados.</p>
+                <div class="flex items-center gap-5">
+                    <a href="#" class="text-[#8a7a6a] hover:text-[#b5935a] transition-colors text-sm"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="text-[#8a7a6a] hover:text-[#b5935a] transition-colors text-sm"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="text-[#8a7a6a] hover:text-[#b5935a] transition-colors text-sm"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ========================================================== -->
+    <!-- VISTAS DETALLADAS DE SERVICIOS                             -->
+    <!-- ========================================================== -->
+
+    <!-- 1. Extensiones de Pestañas -->
+    <div id="view-extensiones" class="service-view">
+        <div class="max-w-5xl mx-auto">
+            <button class="back-btn" onclick="closeServiceView()"><i class="fas fa-arrow-left"></i> Volver a Servicios</button>
+            <div class="service-icon-large"><i class="fas fa-eye"></i></div>
+            <h1>Extensiones de Pestañas</h1>
+            <p class="subtitle">Técnicas profesionales para una mirada impactante y natural.</p>
+            <div class="tab-container">
+                <button class="tab-btn active" data-tab="ext-desc">Descripción</button>
+                <button class="tab-btn" data-tab="ext-proceso">Proceso</button>
+            </div>
+            <div id="ext-desc" class="tab-panel active">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="detail-card"><i class="fas fa-layer-group icon"></i><div><h4>Técnica Clásica</h4><p>Una extensión por pestaña natural. Ideal para un look elegante y discreto.</p></div></div>
+                    <div class="detail-card"><i class="fas fa-plus-circle icon"></i><div><h4>Volumen Ruso</h4><p>Múltiples extensiones ultrafinas por pestaña para un efecto más dramático.</p></div></div>
+                    <div class="detail-card"><i class="fas fa-star icon"></i><div><h4>Mega Volumen</h4><p>Más de 5 extensiones por pestaña para un look de alto impacto.</p></div></div>
+                    <div class="detail-card"><i class="fas fa-heart icon"></i><div><h4>Adhesivos Hipoalergénicos</h4><p>Productos de alta calidad, seguros para ojos sensibles.</p></div></div>
+                    <div class="detail-card md:col-span-2"><i class="fas fa-clock icon"></i><div><h4>Duración</h4><p>Las extensiones duran de 3 a 4 semanas con el cuidado adecuado.</p></div></div>
+                </div>
+            </div>
+            <div id="ext-proceso" class="tab-panel">
+                <div class="space-y-3">
+                    <div class="detail-card"><i class="fas fa-comments icon"></i><div><h4>1. Consulta inicial</h4><p>Evaluamos tus pestañas naturales y definimos el estilo deseado.</p></div></div>
+                    <div class="detail-card"><i class="fas fa-paint-brush icon"></i><div><h4>2. Preparación</h4><p>Limpieza profunda y aislamiento de pestañas.</p></div></div>
+                    <div class="detail-card"><i class="fas fa-hand-sparkles icon"></i><div><h4>3. Aplicación</h4><p>Colocación precisa de cada extensión con adhesivo de alta calidad.</p></div></div>
+                    <div class="detail-card"><i class="fas fa-check-double icon"></i><div><h4>4. Revisión</h4><p>Verificación de simetría y durabilidad.</p></div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Diseño de Pestañas en 3D y 4K -->
+    <div id="view-diseno3d4k" class="service-view">
+        <div class="max-w-5xl mx-auto">
+            <button class="back-btn" onclick="closeServiceView()"><i class="fas fa-arrow-left"></i> Volver a Servicios</button>
+            <div class="service-icon-large"><i class="fas fa-magic"></i></div>
+            <h1>Diseño de Pestañas en <span class="font-sans">3D y 4K</span></h1>
+            <p class="subtitle">Innovadora técnica de diseño para un volumen y definición excepcional.</p>
+            <div class="tab-container">
+                <button class="tab-btn active" data-tab="dis3d-desc">Descripción</button>
+                <button class="tab-btn" data-tab="dis3d-proceso">Proceso</button>
+            </div>
+            <div id="dis3d-desc" class="tab-panel active">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="detail-card"><i class="fas fa-layer-group icon"></i><div><h4>Efecto 3D</h4><p>Volumen tridimensional para una mirada más profunda y cautivadora.</p></div></div>
+                    <div class="detail-card"><i class="fas fa-eye icon"></i><div><h4>Efecto 4K</h4><p>Definición ultra nítida y textura mejorada para un look impecable.</p></div></div>
+                    <div class="detail-card"><i class="fas fa-wand-magic-sparkles icon"></i><div><h4>Personalización</h4><p>Diseño adaptado a la fisonomía de tus ojos y rostro.</p></div></div>
+                    <div class="detail-card"><i class="fas fa-gem icon"></i><div><h4>Calidad Premium</h4><p>Materiales de alta gama para un acabado profesional y duradero.</p></div></div>
+                    <div class="detail-card md:col-span-2"><i class="fas fa-heart icon"></i><div><h4>Resultado</h4><p>Pestañas con volumen espectacular y una definición sin precedentes.</p></div></div>
+                </div>
+            </div>
+            <div id="dis3d-proceso" class="tab-panel">
+                <div class="space-y-3">
+                    <div class="detail-card"><i class="fas fa-comments icon"></i><div><h4>1. Diseño Personalizado</h4><p>Análisis detallado de tu mirada para elegir el estilo ideal.</p></div></div>
+                    <div class="detail-card"><i class="fas fa-hand-sparkles icon"></i><div><h4>2. Selección de Efecto</h4><p>Elección entre 3D o 4K según el nivel de volumen deseado.</p></div></div>
+                    <div class="detail-card"><i class="fas fa-paint-brush icon"></i><div><h4>3. Aplicación Técnica</h4><p>Colocación precisa utilizando tecnología avanzada de diseño.</p></div></div>
+                    <div class="detail-card"><i class="fas fa-check-double icon"></i><div><h4>4. Sellado y Acabado</h4><p>Perfeccionamiento del diseño para garantizar máxima definición y durabilidad.</p></div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+
+    <!-- 3. Diseño de Cejas -->
+    <div id="view-cejas" class="service-view">
+        <div class="max-w-5xl mx-auto">
+            <button class="back-btn" onclick="closeServiceView()"><i class="fas fa-arrow-left"></i> Volver a Servicios</button>
+            <div class="service-icon-large"><i class="fas fa-pen-fancy"></i></div>
+            <h1>Diseño de Cejas</h1>
+            <p class="subtitle">Cejas perfectamente definidas para enmarcar tu mirada.</p>
+            <div class="tab-container">
+                <button class="tab-btn active" data-tab="cejas-desc">Descripción</button>
+                <button class="tab-btn" data-tab="cejas-proceso">Proceso</button>
+            </div>
+            <div id="cejas-desc" class="tab-panel active">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="detail-card"><i class="fas fa-pen-fancy icon"></i><div><h4>Microblading</h4><p>Técnica semipermanente para cejas de aspecto natural.</p></div></div>
+                    <div class="detail-card"><i class="fas fa-water icon"></i><div><h4>Laminado</h4><p>Efecto cepillado que da volumen y definición.</p></div></div>
+                    <div class="detail-card"><i class="fas fa-eye icon"></i><div><h4>Diseño profesional</h4><p>Simetría y forma perfecta según tu rostro.</p></div></div>
+                    <div class="detail-card"><i class="fas fa-heart icon"></i><div><h4>Depilación</h4><p>Con cera o pinzas para un acabado impecable.</p></div></div>
+                    <div class="detail-card md:col-span-2"><i class="fas fa-gem icon"></i><div><h4>Resultado</h4><p>Cejas definidas y naturales que realzan tu mirada.</p></div></div>
+                </div>
+            </div>
+            <div id="cejas-proceso" class="tab-panel">
+                <div class="space-y-3">
+                    <div class="detail-card"><i class="fas fa-ruler icon"></i><div><h4>1. Medición</h4><p>Análisis de simetría y forma ideal.</p></div></div>
+                    <div class="detail-card"><i class="fas fa-paint-brush icon"></i><div><h4>2. Diseño</h4><p>Trazado de la forma perfecta.</p></div></div>
+                    <div class="detail-card"><i class="fas fa-hand-sparkles icon"></i><div><h4>3. Aplicación</h4><p>Técnica seleccionada según tu preferencia.</p></div></div>
+                    <div class="detail-card"><i class="fas fa-check-double icon"></i><div><h4>4. Revisión</h4><p>Ajustes y retoques para el resultado final.</p></div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. Maquillaje Profesional -->
+    <div id="view-maquillaje" class="service-view">
+        <div class="max-w-5xl mx-auto">
+            <button class="back-btn" onclick="closeServiceView()"><i class="fas fa-arrow-left"></i> Volver a Servicios</button>
+            <div class="service-icon-large"><i class="fas fa-paint-brush"></i></div>
+            <h1>Maquillaje Profesional</h1>
+            <p class="subtitle">Maquillaje de alta calidad para cualquier ocasión especial.</p>
+            <div class="tab-container">
+                <button class="tab-btn active" data-tab="maq-desc">Descripción</button>
+                <button class="tab-btn" data-tab="maq-proceso">Proceso</button>
+            </div>
+            <div id="maq-desc" class="tab-panel active">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="detail-card"><i class="fas fa-heart icon"></i><div><h4>Maquillaje de Novia</h4><p>Look romántico y duradero para tu día especial.</p></div></div>
+                    <div class="detail-card"><i class="fas fa-star icon"></i><div><h4>Maquillaje Social</h4><p>Para bodas, XV años, graduaciones y eventos.</p></div></div>
+                    <div class="detail-card"><i class="fas fa-camera icon"></i><div><h4>Editorial y Fotográfico</h4><p>Para sesiones de fotos y producciones.</p></div></div>
+                    <div class="detail-card"><i class="fas fa-gem icon"></i><div><h4>Productos de Lujo</h4><p>Marcas premium para un acabado impecable.</p></div></div>
+                    <div class="detail-card md:col-span-2"><i class="fas fa-clock icon"></i><div><h4>Duración</h4><p>Maquillaje de larga duración que se mantiene perfecto todo el día.</p></div></div>
+                </div>
+            </div>
+            <div id="maq-proceso" class="tab-panel">
+                <div class="space-y-3">
+                    <div class="detail-card"><i class="fas fa-comments icon"></i><div><h4>1. Consulta</h4><p>Definimos el estilo y look deseado.</p></div></div>
+                    <div class="detail-card"><i class="fas fa-spa icon"></i><div><h4>2. Preparación</h4><p>Limpieza y preparación de la piel.</p></div></div>
+                    <div class="detail-card"><i class="fas fa-paint-brush icon"></i><div><h4>3. Aplicación</h4><p>Maquillaje profesional con técnicas de alta gama.</p></div></div>
+                    <div class="detail-card"><i class="fas fa-check-double icon"></i><div><h4>4. Finalización</h4><p>Ajustes y sellado para máxima duración.</p></div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. Tratamientos Faciales -->
+    <div id="view-faciales" class="service-view">
+        <div class="max-w-5xl mx-auto">
+            <button class="back-btn" onclick="closeServiceView()"><i class="fas fa-arrow-left"></i> Volver a Servicios</button>
+            <div class="service-icon-large"><i class="fas fa-spa"></i></div>
+            <h1>Tratamientos Faciales</h1>
+            <p class="subtitle">Cuidado profundo para una piel radiante y saludable.</p>
+            <div class="tab-container">
+                <button class="tab-btn active" data-tab="fac-desc">Descripción</button>
+                <button class="tab-btn" data-tab="fac-proceso">Proceso</button>
+            </div>
+            <div id="fac-desc" class="tab-panel active">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="detail-card"><i class="fas fa-water icon"></i><div><h4>Limpieza Profunda</h4><p>Eliminación de impurezas y células muertas.</p></div></div>
+                    <div class="detail-card"><i class="fas fa-droplet icon"></i><div><h4>Hidratación Intensiva</h4><p>Tratamientos con ácido hialurónico y vitaminas.</p></div></div>
+                    <div class="detail-card"><i class="fas fa-clock icon"></i><div><h4>Anti-age</h4><p>Tratamientos rejuvenecedores para una piel más joven.</p></div></div>
+                    <div class="detail-card"><i class="fas fa-gem icon"></i><div><h4>Productos de Alta Gama</h4><p>Marcas premium para resultados excepcionales.</p></div></div>
+                    <div class="detail-card md:col-span-2"><i class="fas fa-heart icon"></i><div><h4>Resultado</h4><p>Piel más luminosa, suave y radiante.</p></div></div>
+                </div>
+            </div>
+            <div id="fac-proceso" class="tab-panel">
+                <div class="space-y-3">
+                    <div class="detail-card"><i class="fas fa-search icon"></i><div><h4>1. Análisis de piel</h4><p>Evaluamos tu tipo de piel y necesidades.</p></div></div>
+                    <div class="detail-card"><i class="fas fa-hand-sparkles icon"></i><div><h4>2. Limpieza</h4><p>Preparación de la piel para el tratamiento.</p></div></div>
+                    <div class="detail-card"><i class="fas fa-spa icon"></i><div><h4>3. Aplicación</h4><p>Tratamiento personalizado según tu tipo de piel.</p></div></div>
+                    <div class="detail-card"><i class="fas fa-check-double icon"></i><div><h4>4. Finalización</h4><p>Hidratación y protección final.</p></div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. Paquetes Especiales -->
+    <div id="view-paquetes" class="service-view">
+        <div class="max-w-5xl mx-auto">
+            <button class="back-btn" onclick="closeServiceView()"><i class="fas fa-arrow-left"></i> Volver a Servicios</button>
+            <div class="service-icon-large"><i class="fas fa-gem"></i></div>
+            <h1>Paquetes Especiales</h1>
+            <p class="subtitle">Combos exclusivos para ocasiones especiales.</p>
+            <div class="tab-container">
+                <button class="tab-btn active" data-tab="paq-desc">Descripción</button>
+                <button class="tab-btn" data-tab="paq-incluye">Incluye</button>
+                <button class="tab-btn" data-tab="paq-recomendaciones">Recomendaciones</button>
+            </div>
+            <div id="paq-desc" class="tab-panel active">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="detail-card"><i class="fas fa-heart icon"></i><div><h4>Pack Novia</h4><p>Incluye pestañas, cejas y maquillaje para tu día especial.</p></div></div>
+                    <div class="detail-card"><i class="fas fa-star icon"></i><div><h4>Pack Evento</h4><p>Maquillaje, pestañas y tratamiento facial para eventos importantes.</p></div></div>
+                    <div class="detail-card"><i class="fas fa-spa icon"></i><div><h4>Pack Bienestar</h4><p>Tratamiento facial, pestañas y cejas para un cuidado integral.</p></div></div>
+                    <div class="detail-card"><i class="fas fa-gem icon"></i><div><h4>Pack Personalizado</h4><p>Combina los servicios que necesites para tu ocasión.</p></div></div>
+                    <div class="detail-card md:col-span-2"><i class="fas fa-calendar-check icon"></i><div><h4>Agenda con anticipación</h4><p>Recomendamos agendar con al menos 2 semanas de anticipación.</p></div></div>
+                </div>
+            </div>
+            <div id="paq-incluye" class="tab-panel">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="detail-card"><i class="fas fa-eye icon"></i><div><h4>Pestañas Premium</h4><p>Servicio de diseño de pestañas incluido.</p></div></div>
+                    <div class="detail-card"><i class="fas fa-pen-fancy icon"></i><div><h4>Diseño de Cejas</h4><p>Cejas perfectamente definidas.</p></div></div>
+                    <div class="detail-card"><i class="fas fa-paint-brush icon"></i><div><h4>Maquillaje Profesional</h4><p>Look completo para tu evento.</p></div></div>
+                    <div class="detail-card"><i class="fas fa-spa icon"></i><div><h4>Tratamiento Facial</h4><p>Piel radiante para la ocasión.</p></div></div>
+                </div>
+            </div>
+            <div id="paq-recomendaciones" class="tab-panel">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="detail-card"><i class="fas fa-clock icon"></i><div><h4>Con anticipación</h4><p>Agenda tu cita con 2-3 semanas de anticipación.</p></div></div>
+                    <div class="detail-card"><i class="fas fa-heart icon"></i><div><h4>Prueba previa</h4><p>Recomendamos una prueba de maquillaje antes del evento.</p></div></div>
+                    <div class="detail-card"><i class="fas fa-calendar-check icon"></i><div><h4>Mantenimiento</h4><p>Programa mantenimiento de pestañas y cejas después del evento.</p></div></div>
+                    <div class="detail-card"><i class="fas fa-gem icon"></i><div><h4>Personalización</h4><p>Adaptamos el paquete a tus necesidades específicas.</p></div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================== -->
+    <!-- SCRIPT                                                     -->
+    <!-- ========================================================== -->
+    <script>
+        // ============================================================
+        // MOBILE MENU
+        // ============================================================
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        let menuOpen = false;
+
+        menuBtn.addEventListener('click', () => {
+            menuOpen = !menuOpen;
+            mobileMenu.classList.toggle('hidden', !menuOpen);
+            menuBtn.setAttribute('aria-expanded', menuOpen);
+            const bar1 = document.getElementById('bar1');
+            const bar2 = document.getElementById('bar2');
+            const bar3 = document.getElementById('bar3');
+            if (menuOpen) {
+                bar1.style.transform = 'rotate(45deg) translate(4px, 4px)';
+                bar2.style.opacity = '0';
+                bar3.style.transform = 'rotate(-45deg) translate(4px, -4px)';
+                bar3.style.width = '1.5rem';
+            } else {
+                bar1.style.transform = '';
+                bar2.style.opacity = '1';
+                bar3.style.transform = '';
+                bar3.style.width = '';
+            }
+        });
+
+        document.querySelectorAll('#mobileMenu a').forEach(link => {
+            link.addEventListener('click', () => {
+                menuOpen = false;
+                mobileMenu.classList.add('hidden');
+                menuBtn.setAttribute('aria-expanded', 'false');
+                document.getElementById('bar1').style.transform = '';
+                document.getElementById('bar2').style.opacity = '1';
+                document.getElementById('bar3').style.transform = '';
+                document.getElementById('bar3').style.width = '';
+            });
+        });
+
+        // ============================================================
+        // ABRIR / CERRAR VISTAS DE SERVICIO
+        // ============================================================
+        const mainContent = document.getElementById('mainContent');
+        const serviceViews = document.querySelectorAll('.service-view');
+
+        function openServiceView(viewId) {
+            mainContent.classList.add('hidden');
+            serviceViews.forEach(v => v.classList.remove('active'));
+            const view = document.getElementById(viewId);
+            if (view) {
+                view.classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function closeServiceView() {
+            serviceViews.forEach(v => v.classList.remove('active'));
+            mainContent.classList.remove('hidden');
+            document.getElementById('servicios').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Event listeners para botones "Ver Detalles" en tarjetas
+        document.querySelectorAll('.btn-detail').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const service = this.dataset.service;
+                const viewMap = {
+                    'extensiones': 'view-extensiones',
+                    'diseno3d4k': 'view-diseno3d4k',
+                    'cejas': 'view-cejas',
+                    'maquillaje': 'view-maquillaje',
+                    'faciales': 'view-faciales',
+                    'paquetes': 'view-paquetes'
+                };
+                if (viewMap[service]) {
+                    openServiceView(viewMap[service]);
+                }
+            });
+        });
+
+        // También abrir al hacer clic en la tarjeta completa (excepto en el botón)
+        document.querySelectorAll('.service-card').forEach(card => {
+            card.addEventListener('click', function(e) {
+                if (e.target.closest('.btn-detail')) return;
+                const service = this.dataset.service;
+                const viewMap = {
+                    'extensiones': 'view-extensiones',
+                    'diseno3d4k': 'view-diseno3d4k',
+                    'cejas': 'view-cejas',
+                    'maquillaje': 'view-maquillaje',
+                    'faciales': 'view-faciales',
+                    'paquetes': 'view-paquetes'
+                };
+                if (viewMap[service]) {
+                    openServiceView(viewMap[service]);
+                }
+            });
+        });
+
+        // Tecla ESC para cerrar
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                const anyOpen = document.querySelector('.service-view.active');
+                if (anyOpen) closeServiceView();
+            }
+        });
+
+        // ============================================================
+        // PESTAÑAS EN VISTAS DE SERVICIO
+        // ============================================================
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const container = this.closest('.service-view');
+                container.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                const targetId = this.dataset.tab;
+                container.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+                const target = document.getElementById(targetId);
+                if (target) target.classList.add('active');
+            });
+        });
+
+        // ============================================================
+        // FORMULARIO
+        // ============================================================
+        const form = document.getElementById('contactForm');
+        const successMsg = document.getElementById('formSuccess');
+        const errorMsg = document.getElementById('formError');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const nombre = document.getElementById('nombre').value.trim();
+            const email = document.getElementById('email').value.trim();
+
+            if (!nombre || !email) {
+                errorMsg.classList.remove('hidden');
+                successMsg.classList.add('hidden');
+                return;
+            }
+
+            errorMsg.classList.add('hidden');
+
+            const telefono = document.getElementById('telefono').value.trim();
+            const servicio = document.getElementById('servicio').value;
+            const mensaje = document.getElementById('mensaje').value.trim();
+
+            const subject = encodeURIComponent(`Cita Palace Lash - ${nombre}`);
+            const body = encodeURIComponent(
+                `Nombre: ${nombre}\nEmail: ${email}\nTeléfono: ${telefono || 'No proporcionado'}\nServicio: ${servicio || 'No especificado'}\n\nMensaje:\n${mensaje}`
+            );
+
+            window.location.href = `mailto:info@palacelash.com?subject=${subject}&body=${body}`;
+
+            successMsg.classList.remove('hidden');
+            form.reset();
+            setTimeout(() => successMsg.classList.add('hidden'), 5000);
+        });
+
+        // ============================================================
+        // NAVEGACIÓN SUAVE
+        // ============================================================
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === '#') return;
+                e.preventDefault();
+                const target = document.querySelector(href);
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
